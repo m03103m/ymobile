@@ -8,7 +8,7 @@
 *{box-sizing:border-box}
 :root{
   --blue:#1769ff;--blue2:#0b4fd8;--navy:#10234d;--bg:#f6f8fc;
-  --line:#e5e9f1;--text:#172033;--muted:#6b7485;--yellow:#fee500;
+  --line:#e5e9f1;--text:#172033;--muted:#6b7485;--call:#1769ff;
 }
 body{margin:0;font-family:Pretendard,"Noto Sans KR",Arial,sans-serif;color:var(--text);background:var(--bg)}
 button,input,select{font:inherit}
@@ -75,9 +75,9 @@ select:focus,.search-input:focus{border-color:var(--blue)}
 .total{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:17px}
 .total b{font-size:26px;color:var(--blue)}
 .chat-btn{background:#111;color:#fff;border:0;border-radius:10px;padding:12px 18px;font-weight:800;cursor:pointer}
-.kakao{position:fixed;right:24px;top:50%;transform:translateY(-50%);width:94px;height:94px;border-radius:20px;background:var(--yellow);color:#191919;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 8px 28px rgba(0,0,0,.16);z-index:200;font-weight:800}
-.kakao .bubble{font-size:25px;line-height:1;margin-bottom:5px}
-.kakao strong{font-size:13px}.kakao small{font-size:10px;margin-top:3px}
+.phone-fab{position:fixed;right:24px;top:50%;transform:translateY(-50%);width:104px;height:104px;border-radius:20px;background:var(--call);color:#fff;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 8px 28px rgba(23,105,255,.32);z-index:200;font-weight:800;text-align:center;padding:8px}
+.phone-fab .icon{font-size:24px;line-height:1;margin-bottom:4px}
+.phone-fab strong{font-size:12px;line-height:1.2}.phone-fab small{font-size:11px;margin-top:3px;opacity:.95}
 .notice{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .notice-inner{max-width:1180px;margin:auto;padding:13px 20px;display:flex;gap:12px;font-size:12px}
 .notice b{color:var(--blue)}
@@ -87,8 +87,8 @@ select:focus,.search-input:focus{border-color:var(--blue)}
  .nav{display:none}.filters{grid-template-columns:1fr 1fr}.products,.card-grid{grid-template-columns:1fr 1fr}
  h1{font-size:32px}.result-grid{grid-template-columns:1fr 1fr}
  .result-body{flex-direction:column}.result-image{width:96px;height:130px;margin:0 auto}
- .kakao{right:14px;top:auto;bottom:18px;width:68px;height:68px;border-radius:50%}
- .kakao small{display:none}.kakao strong{font-size:11px}.kakao .bubble{font-size:21px}
+ .phone-fab{right:14px;top:auto;bottom:18px;width:74px;height:74px;border-radius:50%;padding:4px}
+ .phone-fab small{display:none}.phone-fab strong{font-size:10px}.phone-fab .icon{font-size:19px}
 }
 @media(max-width:520px){
  .header{height:62px}.hero{padding-top:38px}.filters,.card-grid{grid-template-columns:1fr}
@@ -105,7 +105,7 @@ select:focus,.search-input:focus{border-color:var(--blue)}
   <nav class="nav">
     <a href="#search">가격 검색</a><a href="#phones">인기 휴대폰</a><a href="#card-info">SKT 제휴카드 혜택</a><a href="#notice">공지사항</a>
   </nav>
-  <button class="header-btn" onclick="openKakao()">상담신청</button>
+  <button class="header-btn" onclick="openPhone()">대표번호 연결</button>
 </header>
 
 <section class="hero" id="search">
@@ -179,7 +179,7 @@ select:focus,.search-input:focus{border-color:var(--blue)}
           </div>
         </div>
       </div>
-      <div class="total"><div>최종 체감 할부원금 <b id="rPrice">0원</b></div><button class="chat-btn" onclick="applyWithCondition()">이 조건으로 신청하기</button></div>
+      <div class="total"><div>최종 체감 할부원금 <b id="rPrice">0원</b></div><button class="chat-btn" onclick="applyWithCondition()">대표번호로 신청하기</button></div>
     </div>
   </div>
 </div>
@@ -187,7 +187,7 @@ select:focus,.search-input:focus{border-color:var(--blue)}
 
 <section class="section" id="card-info">
   <div class="section-title">
-    <h2>SKT 26년 12월 대표 제휴카드 혜택 안내</h2>
+    <h2>SKT 26년 10월 대표 제휴카드 혜택 안내</h2>
     <span>라이트할부 및 프로모션 추가할인 반영</span>
   </div>
   <div class="card-grid">
@@ -212,7 +212,7 @@ select:focus,.search-input:focus{border-color:var(--blue)}
   </div>
 </section>
 
-<div class="notice" id="notice"><div class="notice-inner"><b>TIP</b><span>가격은 가입조건 및 정책에 따라 달라질 수 있습니다.<br>선택약정 할인은 매달 청구되는 요금에서 빠지는 금액이며 단말기 할부원금과는 별도입니다.<br>제휴카드 할인은 카드사 발급 및 전월 실적 조건 충족 시 반영되는 체감 할인금액입니다.<br>SKT, KT, LG U+ 전 통신사 지원금 및 추가할인 정책이 실시간 반영됩니다. 정확한 조건은 상담을 통해 확인해주세요.</span></div></div>
+<div class="notice" id="notice"><div class="notice-inner"><b>TIP</b><span>가격은 가입조건 및 정책에 따라 달라질 수 있습니다.<br>선택약정 할인은 매달 청구되는 요금에서 빠지는 금액이며 단말기 할부원금과는 별도입니다.<br>제휴카드 할인은 카드사 발급 및 전월 실적 조건 충족 시 반영되는 체감 할인금액입니다.<br>SKT, KT, LG U+ 전 통신사 지원금 및 추가할인 정책이 실시간 반영됩니다. 정확한 조건은 대표번호(1544-1096) 상담을 통해 확인해주세요.</span></div></div>
 
 <section class="section" id="phones">
   <div class="section-title"><h2>인기 휴대폰</h2><span>가격검색으로 조건별 가격을 확인하세요</span></div>
@@ -252,8 +252,8 @@ select:focus,.search-input:focus{border-color:var(--blue)}
   </div>
 </section>
 
-<a class="kakao" href="http://pf.kakao.com/_FExemG/chat" target="_blank" rel="noopener noreferrer">
-  <div class="bubble">💬</div><strong>카카오채널</strong><small>빠른 상담</small>
+<a class="phone-fab" href="tel:1544-1096">
+  <div class="icon">📞</div><strong>대표번호</strong><small>1544-1096</small>
 </a>
 
 <footer class="footer">
@@ -261,7 +261,7 @@ select:focus,.search-input:focus{border-color:var(--blue)}
     <div>
       <strong style="color:#fff; font-size:16px;">와이모바일</strong>
       <p style="margin: 8px 0 10px; color:#aeb7c8;">
-        상호명: 와이모바일 | 사업자등록번호: 685-37-01373<br>
+        상호명: 와이모바일 | 대표번호: 1544-1096 | 사업자등록번호: 685-37-01373<br>
         통신판매업신고: 제 2026-서울송파-0392 호<br>
         주소: 서울특별시 송파구 올림픽로35길 112, B동 5층 10-1호 (신천동, 장미아파트 비상가)<br>
         업태: 도매 및 소매업 | 종목: 전자상거래 소매업
@@ -271,7 +271,6 @@ select:focus,.search-input:focus{border-color:var(--blue)}
       </p>
     </div>
 
-    <!-- 판매점 사전승낙서 인증마크만 유지 (공식 대리점 승낙마크 제거) -->
     <div style="display:flex; gap:16px; align-items:center; flex-shrink:0;">
       <div style="text-align:center;">
         <div style="background:#ffffff; padding:8px 14px; border-radius:10px; border:2px solid #3b82f6; box-shadow:0 6px 16px rgba(0,0,0,0.3); display:inline-block;">
@@ -286,23 +285,25 @@ select:focus,.search-input:focus{border-color:var(--blue)}
 </footer>
 
 <script>
+const PHONE_NUMBER = "1544-1096";
+
 const priceData={
  "갤럭시 S26":{
-   capacities:{"256GB":1403600},
+   capacities:{"256GB":1353000},
    subsidyByPlan:{"베스트 109":600000, "베스트 99":590000, "베스트 89":580000},
    extraSupport:{select:{mno:490000, change:460000}, subsidy:{mno:440000, change:440000}},
    image:"https://i.ibb.co/RTJQfwCc/S26.png",
    selectDiscount:{rate:0.25, months:24}
  },
  "갤럭시 S26+":{
-   capacities:{"256GB":1452000},
+   capacities:{"256GB":1551000},
    subsidyByPlan:{"베스트 109":600000, "베스트 99":590000, "베스트 89":580000},
    extraSupport:{select:{mno:490000, change:400000}, subsidy:{mno:440000, change:330000}},
    image:"https://i.ibb.co/RTJQfwCc/S26.png",
    selectDiscount:{rate:0.25, months:24}
  },
  "갤럭시 S26 울트라":{
-   capacities:{"256GB":1947000},
+   capacities:{"256GB":1896400},
    subsidyByPlan:{"베스트 109":600000, "베스트 99":590000, "베스트 89":580000},
    extraSupport:{select:{mno:490000, change:360000}, subsidy:{mno:440000, change:290000}},
    image:"https://i.ibb.co/BHw2tTzL/S26-Ultra.png",
@@ -310,35 +311,35 @@ const priceData={
  },
  "갤럭시 Z 플립8":{
    capacities:{"256GB":1683000},
-   subsidyByPlan:{"베스트 109":500000, "베스트 99":490000, "베스트 89":480000},
+   subsidyByPlan:{"베스트 109":600000, "베스트 99":590000, "베스트 89":580000},
    extraSupport:{select:{mno:490000, change:230000}, subsidy:{mno:490000, change:280000}},
    image:"https://i.ibb.co/VYWGQ0jX/Z-Flip8.png",
    selectDiscount:{rate:0.25, months:24}
  },
  "갤럭시 Z 폴드8":{
    capacities:{"256GB":2278100},
-   subsidyByPlan:{"베스트 109":500000, "베스트 99":490000, "베스트 89":480000},
+   subsidyByPlan:{"베스트 109":600000, "베스트 99":590000, "베스트 89":580000},
    extraSupport:{select:{mno:440000, change:440000}, subsidy:{mno:340000, change:390000}},
    image:"https://i.ibb.co/YTFFpZ5C/Z-Fold8.png",
    selectDiscount:{rate:0.25, months:24}
  },
  "갤럭시 Z 폴드8 울트라":{
    capacities:{"256GB":2577300},
-   subsidyByPlan:{"베스트 109":500000, "베스트 99":490000, "베스트 89":480000},
+   subsidyByPlan:{"베스트 109":600000, "베스트 99":590000, "베스트 89":580000},
    extraSupport:{select:{mno:490000, change:240000}, subsidy:{mno:440000, change:290000}},
    image:"https://i.ibb.co/fzjMgx7K/Z-Fold8-Ultra.png",
    selectDiscount:{rate:0.25, months:24}
  },
  "아이폰16":{
    capacities:{"128GB":1243000, "256GB":1397000},
-   subsidyByPlan:{"베스트 109":220000, "베스트 99":180000, "베스트 89":150000},
+   subsidyByPlan:{"베스트 109":128000, "베스트 99":113000, "베스트 89":110000},
    extraSupport:{select:{mno:600000, change:440000}, subsidy:{mno:550000, change:220000}},
    image:"https://i.ibb.co/QjHGZn9g/16.png",
    selectDiscount:{rate:0.25, months:24}
  },
  "아이폰16프로":{
    capacities:{"128GB":1540000, "256GB":1694000},
-   subsidyByPlan:{"베스트 109":220000, "베스트 99":180000, "베스트 89":150000},
+   subsidyByPlan:{"베스트 109":128000, "베스트 99":113000, "베스트 89":110000},
    extraSupport:{select:{mno:0, change:0}, subsidy:{mno:0, change:0}},
    image:"https://i.ibb.co/7NpGcMzT/16.png",
    selectDiscount:{rate:0.25, months:24}
@@ -352,7 +353,7 @@ const priceData={
  },
  "아이폰17 프로":{
    capacities:{"256GB":1782000},
-   subsidyByPlan:{"베스트 109":450000, "베스트 99":430000, "베스트 89":420000},
+   subsidyByPlan:{"베스트 109":450000, "베스트 99":400000, "베스트 89":300000},
    extraSupport:{select:{mno:510000, change:320000}, subsidy:{mno:360000, change:90000}},
    image:"https://i.ibb.co/ZzmGKbGx/17.png",
    selectDiscount:{rate:0.25, months:24}
@@ -366,7 +367,7 @@ const priceData={
  },
  "아이폰 에어":{
    capacities:{"256GB":1584000},
-   subsidyByPlan:{"베스트 109":450000, "베스트 99":430000, "베스트 89":420000},
+   subsidyByPlan:{"베스트 109":450000, "베스트 99":400000, "베스트 89":300000},
    extraSupport:{select:{mno:410000, change:370000}, subsidy:{mno:260000, change:20000}},
    image:"https://i.ibb.co/v6myxjHJ/image.png",
    selectDiscount:{rate:0.25, months:24}
@@ -433,7 +434,7 @@ function searchPrice(){
  const cardMonthlyDiscount = cardDiscountEl ? (parseInt(cardDiscountEl.value) || 0) : 0;
 
  const data = priceData[model] || priceData["갤럭시 S26"];
- const base = (data.capacities && data.capacities[capacity]) ? data.capacities[capacity] : 1403600;
+ const base = (data.capacities && data.capacities[capacity]) ? data.capacities[capacity] : 1254000;
  const planFee = planFeeMap[plan] ?? 109000;
 
  let deviceDiscount = 0, supportLabel = "";
@@ -486,8 +487,8 @@ function searchPrice(){
  }
 }
 
-function openKakao(){
-  window.open('http://pf.kakao.com/_FExemG/chat','_blank');
+function openPhone(){
+  window.location.href = 'tel:' + PHONE_NUMBER;
 }
 
 function applyWithCondition(){
@@ -499,14 +500,12 @@ function applyWithCondition(){
   const cardInfo = document.getElementById('rCard').textContent;
   const price = document.getElementById('rPrice').textContent;
 
-  const summaryText = `[와이모바일 개통 상담 신청]\n- 모델: ${title}\n- 통신사: ${carrier}\n- 가입유형: ${type}\n- 요금제: ${plan}\n- 지원방식: ${supportType}\n- 제휴카드 할인: ${cardInfo}\n- 예상 체감 할부원금: ${price}\n\n위 조건으로 개통 상담 요청합니다.`;
+  const summaryText = `[와이모바일 대표번호 상담 요청]\n- 모델: ${title}\n- 통신사: ${carrier}\n- 가입유형: ${type}\n- 요금제: ${plan}\n- 지원방식: ${supportType}\n- 제휴카드 할인: ${cardInfo}\n- 예상 체감 할부원금: ${price}\n- 대표번호: ${PHONE_NUMBER}`;
 
-  navigator.clipboard.writeText(summaryText).then(() => {
-    alert("조회하신 조건 정보가 복사되었습니다!\n열리는 카카오톡 채팅창에 붙여넣기(Ctrl+V) 하신 후 메시지를 전송해 주세요.");
-    openKakao();
-  }).catch(() => {
-    openKakao();
-  });
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(summaryText).catch(() => {});
+  }
+  openPhone();
 }
 </script>
 </body>
