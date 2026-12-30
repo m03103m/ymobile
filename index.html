@@ -135,7 +135,7 @@ select:focus,.search-input:focus{border-color:var(--blue)}
         <option value="아이폰18 프로">아이폰18 프로</option>
         <option value="아이폰18 프로 맥스">아이폰18 프로 맥스</option>
       </select></div>
-      <div class="field"><label>용량</label><select id="capacity"><option value="256GB">256GB</option><option value="512GB">512GB</option></select></div>
+      <div class="field"><label>용량</label><select id="capacity"><option value="256GB">256GB</option></select></div>
       <div class="field"><label>지원금 방식</label><select id="supportType"><option value="subsidy">공통지원금 받기</option><option value="select">선택약정(요금할인) 받기</option></select></div>
       <div class="field"><label>요금제</label><select id="plan"><option value="베스트 109">베스트 109</option><option value="베스트 99">베스트 99</option><option value="베스트 89">베스트 89</option></select></div>
       <div class="field" style="grid-column: span 3;">
@@ -288,98 +288,98 @@ select:focus,.search-input:focus{border-color:var(--blue)}
 <script>
 const priceData={
  "갤럭시 S26":{
-   capacities:{"256GB":1254000, "512GB":1507000},
+   capacities:{"256GB":1403600},
    subsidyByPlan:{"베스트 109":600000, "베스트 99":590000, "베스트 89":580000},
    extraSupport:{select:{mno:490000, change:460000}, subsidy:{mno:440000, change:440000}},
    image:"https://i.ibb.co/RTJQfwCc/S26.png",
    selectDiscount:{rate:0.25, months:24}
  },
  "갤럭시 S26+":{
-   capacities:{"256GB":1452000, "512GB":1705000},
+   capacities:{"256GB":1452000},
    subsidyByPlan:{"베스트 109":600000, "베스트 99":590000, "베스트 89":580000},
    extraSupport:{select:{mno:490000, change:400000}, subsidy:{mno:440000, change:330000}},
    image:"https://i.ibb.co/RTJQfwCc/S26.png",
    selectDiscount:{rate:0.25, months:24}
  },
  "갤럭시 S26 울트라":{
-   capacities:{"256GB":1797400, "512GB":2050400, "1TB":2545400},
+   capacities:{"256GB":1947000},
    subsidyByPlan:{"베스트 109":600000, "베스트 99":590000, "베스트 89":580000},
    extraSupport:{select:{mno:490000, change:360000}, subsidy:{mno:440000, change:290000}},
    image:"https://i.ibb.co/BHw2tTzL/S26-Ultra.png",
    selectDiscount:{rate:0.25, months:24}
  },
  "갤럭시 Z 플립8":{
-   capacities:{"256GB":1683000, "512GB":1936000},
+   capacities:{"256GB":1683000},
    subsidyByPlan:{"베스트 109":500000, "베스트 99":490000, "베스트 89":480000},
    extraSupport:{select:{mno:490000, change:230000}, subsidy:{mno:490000, change:280000}},
    image:"https://i.ibb.co/VYWGQ0jX/Z-Flip8.png",
    selectDiscount:{rate:0.25, months:24}
  },
  "갤럭시 Z 폴드8":{
-   capacities:{"256GB":2278100, "512GB":2531100},
+   capacities:{"256GB":2278100},
    subsidyByPlan:{"베스트 109":500000, "베스트 99":490000, "베스트 89":480000},
    extraSupport:{select:{mno:440000, change:440000}, subsidy:{mno:340000, change:390000}},
    image:"https://i.ibb.co/YTFFpZ5C/Z-Fold8.png",
    selectDiscount:{rate:0.25, months:24}
  },
  "갤럭시 Z 폴드8 울트라":{
-   capacities:{"256GB":2577300, "512GB":2830300},
+   capacities:{"256GB":2577300},
    subsidyByPlan:{"베스트 109":500000, "베스트 99":490000, "베스트 89":480000},
    extraSupport:{select:{mno:490000, change:240000}, subsidy:{mno:440000, change:290000}},
    image:"https://i.ibb.co/fzjMgx7K/Z-Fold8-Ultra.png",
    selectDiscount:{rate:0.25, months:24}
  },
  "아이폰16":{
-   capacities:{"128GB":1243000, "256GB":1397000, "512GB":1694000},
+   capacities:{"128GB":1243000, "256GB":1397000},
    subsidyByPlan:{"베스트 109":220000, "베스트 99":180000, "베스트 89":150000},
    extraSupport:{select:{mno:600000, change:440000}, subsidy:{mno:550000, change:220000}},
    image:"https://i.ibb.co/QjHGZn9g/16.png",
    selectDiscount:{rate:0.25, months:24}
  },
  "아이폰16프로":{
-   capacities:{"128GB":1540000, "256GB":1694000, "512GB":1991000, "1TB":2299000},
+   capacities:{"128GB":1540000, "256GB":1694000},
    subsidyByPlan:{"베스트 109":220000, "베스트 99":180000, "베스트 89":150000},
    extraSupport:{select:{mno:0, change:0}, subsidy:{mno:0, change:0}},
    image:"https://i.ibb.co/7NpGcMzT/16.png",
    selectDiscount:{rate:0.25, months:24}
  },
  "아이폰17":{
-   capacities:{"256GB":1287000, "512GB":1584000},
+   capacities:{"256GB":1287000},
    subsidyByPlan:{"베스트 109":450000, "베스트 99":430000, "베스트 89":420000},
    extraSupport:{select:{mno:510000, change:270000}, subsidy:{mno:360000, change:90000}},
    image:"https://i.ibb.co/7xCdT96c/17.png",
    selectDiscount:{rate:0.25, months:24}
  },
  "아이폰17 프로":{
-   capacities:{"256GB":1782000, "512GB":2090000},
+   capacities:{"256GB":1782000},
    subsidyByPlan:{"베스트 109":450000, "베스트 99":430000, "베스트 89":420000},
    extraSupport:{select:{mno:510000, change:320000}, subsidy:{mno:360000, change:90000}},
    image:"https://i.ibb.co/ZzmGKbGx/17.png",
    selectDiscount:{rate:0.25, months:24}
  },
  "아이폰17 프로 맥스":{
-   capacities:{"256GB":1980000, "512GB":2288000},
+   capacities:{"256GB":1980000},
    subsidyByPlan:{"베스트 109":220000, "베스트 99":180000, "베스트 89":150000},
    extraSupport:{select:{mno:460000, change:320000}, subsidy:{mno:310000, change:90000}},
    image:"https://i.ibb.co/kVQRTyWt/17.png",
    selectDiscount:{rate:0.25, months:24}
  },
  "아이폰 에어":{
-   capacities:{"256GB":1584000, "512GB":1881000},
+   capacities:{"256GB":1584000},
    subsidyByPlan:{"베스트 109":450000, "베스트 99":430000, "베스트 89":420000},
    extraSupport:{select:{mno:410000, change:370000}, subsidy:{mno:260000, change:20000}},
    image:"https://i.ibb.co/v6myxjHJ/image.png",
    selectDiscount:{rate:0.25, months:24}
  },
  "아이폰18 프로":{
-   capacities:{"256GB":1991000, "512GB":2299000, "1TB":2893000},
+   capacities:{"256GB":1991000},
    subsidyByPlan:{"베스트 109":450000, "베스트 99":400000, "베스트 89":300000},
    extraSupport:{select:{mno:270000, change:320000}, subsidy:{mno:220000, change:220000}},
    image:"https://i.ibb.co/MyvcMFnC/18.png",
    selectDiscount:{rate:0.25, months:24}
  },
  "아이폰18 프로 맥스":{
-   capacities:{"256GB":2200000, "512GB":2497000, "1TB":3091000},
+   capacities:{"256GB":2200000},
    subsidyByPlan:{"베스트 109":220000, "베스트 99":180000, "베스트 89":150000},
    extraSupport:{select:{mno:270000, change:320000}, subsidy:{mno:220000, change:220000}},
    image:"https://i.ibb.co/dw5SKSw7/18.png",
@@ -405,7 +405,7 @@ function changeModel(){
  const capSelect = document.getElementById('capacity');
  if(!modelSelect || !capSelect) return;
  const model = modelSelect.value;
- const caps = (priceData[model] && priceData[model].capacities) ? Object.keys(priceData[model].capacities) : ["256GB"];
+ const caps = (priceData[model] && priceData[model].capacities) ? Object.keys(priceData[model].capacities).filter(c => c !== "512GB" && c !== "1TB") : ["256GB"];
  capSelect.innerHTML = caps.map(c => `<option value="${c}">${c}</option>`).join('');
 }
 
@@ -433,7 +433,7 @@ function searchPrice(){
  const cardMonthlyDiscount = cardDiscountEl ? (parseInt(cardDiscountEl.value) || 0) : 0;
 
  const data = priceData[model] || priceData["갤럭시 S26"];
- const base = (data.capacities && data.capacities[capacity]) ? data.capacities[capacity] : 1254000;
+ const base = (data.capacities && data.capacities[capacity]) ? data.capacities[capacity] : 1403600;
  const planFee = planFeeMap[plan] ?? 109000;
 
  let deviceDiscount = 0, supportLabel = "";
