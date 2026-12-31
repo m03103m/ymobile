@@ -18,6 +18,7 @@ button,input,select{font:inherit}
 .nav{display:flex;gap:28px;font-weight:700;font-size:14px}
 .nav a{color:#333;text-decoration:none}
 .header-btn{border:1px solid #dfe4ee;background:#fff;border-radius:10px;padding:9px 13px;font-weight:700;cursor:pointer}
+.header-btn:hover{border-color:var(--blue);color:var(--blue)}
 .hero{background:linear-gradient(135deg,#eef5ff,#fff 58%,#f2f7ff);padding:58px 20px 42px}
 .hero-inner{max-width:1180px;margin:auto}
 .eyebrow{display:inline-block;background:#e5efff;color:var(--blue);font-weight:800;border-radius:20px;padding:7px 13px;font-size:13px}
@@ -77,7 +78,8 @@ select:focus,.search-input:focus{border-color:var(--blue)}
 .total b{font-size:26px;color:var(--blue)}
 .total-sub{font-size:12px;color:var(--muted);margin-top:4px}
 .chat-btn{background:#111;color:#fff;border:0;border-radius:10px;padding:12px 18px;font-weight:800;cursor:pointer}
-.phone-fab{position:fixed;right:24px;top:50%;transform:translateY(-50%);width:104px;height:104px;border-radius:20px;background:var(--call);color:#fff;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 8px 28px rgba(23,105,255,.32);z-index:200;font-weight:800;text-align:center;padding:8px}
+.chat-btn:hover{background:#2a3548}
+.phone-fab{position:fixed;right:24px;top:50%;transform:translateY(-50%);width:104px;height:104px;border-radius:20px;background:var(--call);color:#fff;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 8px 28px rgba(23,105,255,.32);z-index:200;font-weight:800;text-align:center;padding:8px;cursor:pointer}
 .phone-fab .icon{font-size:24px;line-height:1;margin-bottom:4px}
 .phone-fab strong{font-size:12px;line-height:1.2}.phone-fab small{font-size:11px;margin-top:3px;opacity:.95}
 .notice{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -85,6 +87,21 @@ select:focus,.search-input:focus{border-color:var(--blue)}
 .notice b{color:var(--blue)}
 .footer{background:#101a2d;color:#aeb7c8;padding:40px 20px;font-size:13px;line-height:1.7;}
 .footer-inner{max-width:1180px;margin:auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:30px;}
+
+/* PC 대표번호 안내 모달 */
+.modal-backdrop{display:none;position:fixed;inset:0;background:rgba(16,26,45,.55);z-index:500;align-items:center;justify-content:center;padding:20px}
+.modal-backdrop.show{display:flex}
+.modal-box{background:#fff;border-radius:20px;max-width:400px;width:100%;padding:26px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.22)}
+.modal-badge{display:inline-block;background:#edf4ff;color:var(--blue);font-size:12px;font-weight:800;padding:5px 11px;border-radius:20px;margin-bottom:10px}
+.modal-box h3{margin:0 0 6px;font-size:20px;color:var(--navy)}
+.modal-phone{font-size:32px;font-weight:900;color:var(--blue);letter-spacing:-1px;margin:10px 0}
+.modal-desc{font-size:13px;color:var(--muted);line-height:1.5;margin:0 0 18px}
+.modal-summary{background:#f6f8fc;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:12px;color:#333;text-align:left;white-space:pre-line;margin-bottom:16px;display:none}
+.modal-actions{display:flex;gap:8px}
+.modal-actions button{flex:1;height:44px;border-radius:10px;font-weight:800;cursor:pointer;border:0}
+.btn-copy{background:var(--blue);color:#fff}
+.btn-close{background:#eef1f6;color:#333}
+
 @media(max-width:850px){
  .nav{display:none}.filters{grid-template-columns:1fr 1fr}.products,.card-grid{grid-template-columns:1fr 1fr}
  h1{font-size:32px}.result-grid{grid-template-columns:1fr 1fr}
@@ -107,7 +124,7 @@ select:focus,.search-input:focus{border-color:var(--blue)}
   <nav class="nav">
     <a href="#search">가격 검색</a><a href="#phones">인기 휴대폰</a><a href="#card-info">SKT 제휴카드 혜택</a><a href="#notice">공지사항</a>
   </nav>
-  <button class="header-btn" onclick="openPhone()">대표번호 연결</button>
+  <button class="header-btn" onclick="openPhone(false)">대표번호 1544-1096</button>
 </header>
 
 <section class="hero" id="search">
@@ -190,7 +207,7 @@ select:focus,.search-input:focus{border-color:var(--blue)}
           최종 체감 할부원금 <b id="rPrice">0원</b>
           <div class="total-sub">총 할인액은 출고가를 초과하지 않으며, 추가지원금 및 제휴카드 할인 금액은 상담 시 변경 가능</div>
         </div>
-        <button class="chat-btn" onclick="applyWithCondition()">대표번호로 신청하기</button>
+        <button class="chat-btn" onclick="applyWithCondition()">대표번호로 신청하기 (1544-1096)</button>
       </div>
     </div>
   </div>
@@ -264,9 +281,24 @@ select:focus,.search-input:focus{border-color:var(--blue)}
   </div>
 </section>
 
-<a class="phone-fab" href="tel:1544-1096">
+<a class="phone-fab" href="tel:1544-1096" onclick="return handleFabClick(event)">
   <div class="icon">📞</div><strong>대표번호</strong><small>1544-1096</small>
 </a>
+
+<!-- PC용 대표번호 안내 모달 -->
+<div class="modal-backdrop" id="phoneModal" onclick="if(event.target===this) closePhoneModal()">
+  <div class="modal-box">
+    <span class="modal-badge">SKT 공식 판매점 와이모바일</span>
+    <h3>대표번호 전화 상담 안내</h3>
+    <div class="modal-phone">1544-1096</div>
+    <p class="modal-desc" id="modalDesc">PC에서는 휴대폰으로 위 대표번호를 눌러 상담해 주세요.<br>아래 버튼을 누르면 번호가 클립보드에 복사됩니다.</p>
+    <div class="modal-summary" id="modalSummary"></div>
+    <div class="modal-actions">
+      <button class="btn-copy" id="modalCopyBtn" onclick="copyModalText()">번호 복사하기</button>
+      <button class="btn-close" onclick="closePhoneModal()">닫기</button>
+    </div>
+  </div>
+</div>
 
 <footer class="footer">
   <div class="footer-inner">
@@ -298,6 +330,7 @@ select:focus,.search-input:focus{border-color:var(--blue)}
 
 <script>
 const PHONE_NUMBER = "1544-1096";
+let currentCopyText = PHONE_NUMBER;
 
 const priceData={
  "갤럭시 S26":{
@@ -516,8 +549,54 @@ function searchPrice(fromKeyword = false){
  }
 }
 
-function openPhone(){
-  window.location.href = 'tel:' + PHONE_NUMBER;
+function isMobileDevice(){
+  return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+}
+
+function handleFabClick(e){
+  if(!isMobileDevice()){
+    e.preventDefault();
+    openPhone(false);
+    return false;
+  }
+  return true;
+}
+
+function openPhone(withSummary = false, summaryText = ""){
+  if(isMobileDevice()){
+    window.location.href = 'tel:' + PHONE_NUMBER;
+    return;
+  }
+  const modal = document.getElementById('phoneModal');
+  const summaryEl = document.getElementById('modalSummary');
+  const copyBtn = document.getElementById('modalCopyBtn');
+  if(withSummary && summaryText){
+    currentCopyText = summaryText;
+    summaryEl.textContent = summaryText;
+    summaryEl.style.display = 'block';
+    copyBtn.textContent = '견적·번호 복사하기';
+  } else {
+    currentCopyText = PHONE_NUMBER;
+    summaryEl.style.display = 'none';
+    copyBtn.textContent = '대표번호 복사하기';
+  }
+  modal.classList.add('show');
+}
+
+function closePhoneModal(){
+  document.getElementById('phoneModal').classList.remove('show');
+}
+
+function copyModalText(){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(currentCopyText).then(() => {
+      alert('복사되었습니다!\n' + currentCopyText);
+    }).catch(() => {
+      alert('대표번호: ' + PHONE_NUMBER);
+    });
+  } else {
+    alert('대표번호: ' + PHONE_NUMBER);
+  }
 }
 
 function applyWithCondition(){
@@ -534,7 +613,7 @@ function applyWithCondition(){
   if(navigator.clipboard && navigator.clipboard.writeText){
     navigator.clipboard.writeText(summaryText).catch(() => {});
   }
-  openPhone();
+  openPhone(true, summaryText);
 }
 </script>
 </body>
