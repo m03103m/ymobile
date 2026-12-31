@@ -114,7 +114,7 @@ select:focus,.search-input:focus{border-color:var(--blue)}
 <div class="hero-inner">
   <span class="eyebrow">와이모바일 SKT 공식 판매점 AI 서비스</span>
   <h1>스마트한 통신 생활의 시작<br><strong>원하는 조건의 할부원금을 실시간으로 조회하세요.</strong></h1>
-  <p>SKT 가입유형과 휴대폰 모델 및 요금제만 선택하면 출고가·지원금·상담 시 변경 가능 조건을 확인할 수 있습니다.</p>
+  <p>SKT 가입유형과 휴대폰 모델 및 요금제만 선택하면 출고가와 지원금을 확인할 수 있습니다. (추가지원금 및 제휴카드 할인 금액은 상담 시 변경 가능)</p>
 
   <div class="search-card">
     <div class="step"><i>1</i> 내 조건 선택</div>
@@ -139,13 +139,13 @@ select:focus,.search-input:focus{border-color:var(--blue)}
           <option value="아이폰18 프로">아이폰18 프로</option>
           <option value="아이폰18 프로 맥스">아이폰18 프로 맥스</option>
         </select>
-        <div class="retail-note" id="modelRetailPrice">출고가: 1,403,600원 (상담 시 변경 가능)</div>
+        <div class="retail-note" id="modelRetailPrice">출고가: 1,403,600원</div>
       </div>
       <div class="field"><label>용량</label><select id="capacity" onchange="updateRetailPriceLabel()"><option value="256GB">256GB</option></select></div>
       <div class="field"><label>지원금 방식</label><select id="supportType"><option value="subsidy">공통지원금 받기</option><option value="select">선택약정(요금할인) 받기</option></select></div>
       <div class="field"><label>요금제</label><select id="plan"><option value="베스트 109">베스트 109</option><option value="베스트 99">베스트 99</option><option value="베스트 89">베스트 89</option></select></div>
       <div class="field" style="grid-column: span 3;">
-        <label style="color:var(--blue);">💳 SKT 제휴카드 라이트할부 / 청구할인 결합 (선택)</label>
+        <label style="color:var(--blue);">💳 SKT 제휴카드 라이트할부 / 청구할인 결합 (선택 · 등록 금액 상담 시 변경 가능)</label>
         <select id="cardDiscount">
           <option value="0">제휴카드 할인 적용 안 함</option>
           <option value="20000">일반 제휴카드 1구간 (전월실적 30만~40만원 이상 / 월 약 20,000원 할인)</option>
@@ -167,7 +167,7 @@ select:focus,.search-input:focus{border-color:var(--blue)}
     </div>
 
     <div class="result" id="result">
-      <div class="result-head"><h3 id="resultTitle">AI 가격 검색 결과</h3><span class="badge">상담 시 변경 가능</span></div>
+      <div class="result-head"><h3 id="resultTitle">AI 가격 검색 결과</h3><span class="badge">추가지원금·제휴카드 금액 상담 시 변경 가능</span></div>
       <div class="result-body">
         <img id="rImage" class="result-image" alt="선택한 단말기 이미지" onerror="this.style.display='none'">
         <div class="result-info">
@@ -188,7 +188,7 @@ select:focus,.search-input:focus{border-color:var(--blue)}
       <div class="total">
         <div>
           최종 체감 할부원금 <b id="rPrice">0원</b>
-          <div class="total-sub">총 할인액은 출고가를 초과하지 않으며, 상담 시 변경 가능</div>
+          <div class="total-sub">총 할인액은 출고가를 초과하지 않으며, 추가지원금 및 제휴카드 할인 금액은 상담 시 변경 가능</div>
         </div>
         <button class="chat-btn" onclick="applyWithCondition()">대표번호로 신청하기</button>
       </div>
@@ -224,7 +224,7 @@ select:focus,.search-input:focus{border-color:var(--blue)}
   </div>
 </section>
 
-<div class="notice" id="notice"><div class="notice-inner"><b>TIP</b><span>와이모바일은 SKT 전용 판매점으로, SK텔레콤 개통 조건 및 정책에 따라 상담 시 가격이 변경될 수 있습니다.<br>공통지원금과 추가지원금의 합계는 출고가를 초과하지 않도록 반영됩니다.<br>선택약정 할인은 매달 청구되는 요금에서 빠지는 금액이며 단말기 할부원금과는 별도입니다.<br>정확한 조건은 대표번호(1544-1096) 상담을 통해 확인해주세요.</span></div></div>
+<div class="notice" id="notice"><div class="notice-inner"><b>TIP</b><span>와이모바일은 SKT 전용 판매점으로, SK텔레콤 개통 조건 및 정책에 따라 추가지원금과 제휴카드 할인 등록 금액은 상담 시 변경될 수 있습니다.<br>공통지원금과 추가지원금의 합계는 출고가를 초과하지 않도록 반영됩니다.<br>선택약정 할인은 매달 청구되는 요금에서 빠지는 금액이며 단말기 할부원금과는 별도입니다.<br>정확한 조건은 대표번호(1544-1096) 상담을 통해 확인해주세요.</span></div></div>
 
 <section class="section" id="phones">
   <div class="section-title"><h2>인기 휴대폰</h2><span>가격검색으로 조건별 가격을 확인하세요</span></div>
@@ -279,7 +279,7 @@ select:focus,.search-input:focus{border-color:var(--blue)}
         업태: 도매 및 소매업 | 종목: 전자상거래 소매업
       </p>
       <p style="margin: 0; font-size: 11px; color: #6b7485;">
-        실제 판매가격/지원금은 상담 시 변경 가능합니다.
+        추가지원금 및 제휴카드 할인 등록 금액은 상담 시 변경 가능합니다.
       </p>
     </div>
 
@@ -419,7 +419,7 @@ function updateRetailPriceLabel(){
  const data = priceData[model] || priceData["갤럭시 S26"];
  const base = (data.capacities && data.capacities[cap]) ? data.capacities[cap] : Object.values(data.capacities)[0];
  const el = document.getElementById('modelRetailPrice');
- if(el) el.textContent = `출고가: ${base.toLocaleString()}원 (상담 시 변경 가능)`;
+ if(el) el.textContent = `출고가: ${base.toLocaleString()}원`;
 }
 
 function changeModel(){
@@ -489,7 +489,7 @@ function searchPrice(fromKeyword = false){
  const totalCardDiscount = Math.min(cardMonthlyDiscount * 24, Math.max(base - planSubsidy - extraByType, 0));
  const finalPrice = Math.max(base - planSubsidy - extraByType - totalCardDiscount, 0);
 
- document.getElementById('resultTitle').textContent = `${model} (${capacity}) 가격검색 결과 · 상담 시 변경 가능`;
+ document.getElementById('resultTitle').textContent = `${model} (${capacity}) 가격검색 결과`;
  document.getElementById('rRetail').textContent = base.toLocaleString() + "원";
  document.getElementById('rCarrierType').textContent = `${carrier} / ${type}`;
  document.getElementById('rPlan').textContent = plan;
@@ -529,7 +529,7 @@ function applyWithCondition(){
   const cardInfo = document.getElementById('rCard').textContent;
   const price = document.getElementById('rPrice').textContent;
 
-  const summaryText = `[와이모바일 대표번호 상담 요청 · 상담 시 변경 가능]\n- 모델: ${title}\n- 출고가: ${retail}\n- 통신사/유형: ${carrierType}\n- 요금제: ${plan}\n- 지원방식: ${supportType}\n- 제휴카드 할인: ${cardInfo}\n- 예상 체감 할부원금: ${price}\n- 대표번호: ${PHONE_NUMBER}`;
+  const summaryText = `[와이모바일 대표번호 상담 요청 · 추가지원금/제휴카드 금액 상담 시 변경 가능]\n- 모델: ${title}\n- 출고가: ${retail}\n- 통신사/유형: ${carrierType}\n- 요금제: ${plan}\n- 지원방식: ${supportType}\n- 제휴카드 할인: ${cardInfo}\n- 예상 체감 할부원금: ${price}\n- 대표번호: ${PHONE_NUMBER}`;
 
   if(navigator.clipboard && navigator.clipboard.writeText){
     navigator.clipboard.writeText(summaryText).catch(() => {});
