@@ -91,16 +91,14 @@ select:focus,.search-input:focus{border-color:var(--blue)}
 /* PC 대표번호 안내 모달 */
 .modal-backdrop{display:none;position:fixed;inset:0;background:rgba(16,26,45,.55);z-index:500;align-items:center;justify-content:center;padding:20px}
 .modal-backdrop.show{display:flex}
-.modal-box{background:#fff;border-radius:20px;max-width:400px;width:100%;padding:26px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.22)}
+.modal-box{background:#fff;border-radius:20px;max-width:380px;width:100%;padding:28px 24px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.22)}
 .modal-badge{display:inline-block;background:#edf4ff;color:var(--blue);font-size:12px;font-weight:800;padding:5px 11px;border-radius:20px;margin-bottom:10px}
 .modal-box h3{margin:0 0 6px;font-size:20px;color:var(--navy)}
-.modal-phone{font-size:32px;font-weight:900;color:var(--blue);letter-spacing:-1px;margin:10px 0}
-.modal-desc{font-size:13px;color:var(--muted);line-height:1.5;margin:0 0 18px}
-.modal-summary{background:#f6f8fc;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:12px;color:#333;text-align:left;white-space:pre-line;margin-bottom:16px;display:none}
-.modal-actions{display:flex;gap:8px}
-.modal-actions button{flex:1;height:44px;border-radius:10px;font-weight:800;cursor:pointer;border:0}
-.btn-copy{background:var(--blue);color:#fff}
-.btn-close{background:#eef1f6;color:#333}
+.modal-phone{font-size:34px;font-weight:900;color:var(--blue);letter-spacing:-1px;margin:10px 0}
+.modal-desc{font-size:14px;color:var(--muted);line-height:1.55;margin:0 0 20px}
+.modal-summary{background:#f6f8fc;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:12px;color:#333;text-align:left;white-space:pre-line;margin-bottom:18px;display:none}
+.btn-confirm{width:100%;height:46px;border-radius:11px;font-weight:800;font-size:15px;cursor:pointer;border:0;background:var(--blue);color:#fff}
+.btn-confirm:hover{background:var(--blue2)}
 
 @media(max-width:850px){
  .nav{display:none}.filters{grid-template-columns:1fr 1fr}.products,.card-grid{grid-template-columns:1fr 1fr}
@@ -291,12 +289,9 @@ select:focus,.search-input:focus{border-color:var(--blue)}
     <span class="modal-badge">SKT 공식 판매점 와이모바일</span>
     <h3>대표번호 전화 상담 안내</h3>
     <div class="modal-phone">1544-1096</div>
-    <p class="modal-desc" id="modalDesc">PC에서는 휴대폰으로 위 대표번호를 눌러 상담해 주세요.<br>아래 버튼을 누르면 번호가 클립보드에 복사됩니다.</p>
+    <p class="modal-desc">휴대폰으로 위 대표번호로 전화해 주시면<br>빠르고 정확하게 상담 도와드리겠습니다.</p>
     <div class="modal-summary" id="modalSummary"></div>
-    <div class="modal-actions">
-      <button class="btn-copy" id="modalCopyBtn" onclick="copyModalText()">번호 복사하기</button>
-      <button class="btn-close" onclick="closePhoneModal()">닫기</button>
-    </div>
+    <button class="btn-confirm" onclick="closePhoneModal()">확인</button>
   </div>
 </div>
 
@@ -330,7 +325,6 @@ select:focus,.search-input:focus{border-color:var(--blue)}
 
 <script>
 const PHONE_NUMBER = "1544-1096";
-let currentCopyText = PHONE_NUMBER;
 
 const priceData={
  "갤럭시 S26":{
@@ -569,34 +563,17 @@ function openPhone(withSummary = false, summaryText = ""){
   }
   const modal = document.getElementById('phoneModal');
   const summaryEl = document.getElementById('modalSummary');
-  const copyBtn = document.getElementById('modalCopyBtn');
   if(withSummary && summaryText){
-    currentCopyText = summaryText;
     summaryEl.textContent = summaryText;
     summaryEl.style.display = 'block';
-    copyBtn.textContent = '견적·번호 복사하기';
   } else {
-    currentCopyText = PHONE_NUMBER;
     summaryEl.style.display = 'none';
-    copyBtn.textContent = '대표번호 복사하기';
   }
   modal.classList.add('show');
 }
 
 function closePhoneModal(){
   document.getElementById('phoneModal').classList.remove('show');
-}
-
-function copyModalText(){
-  if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(currentCopyText).then(() => {
-      alert('복사되었습니다!\n' + currentCopyText);
-    }).catch(() => {
-      alert('대표번호: ' + PHONE_NUMBER);
-    });
-  } else {
-    alert('대표번호: ' + PHONE_NUMBER);
-  }
 }
 
 function applyWithCondition(){
@@ -608,11 +585,8 @@ function applyWithCondition(){
   const cardInfo = document.getElementById('rCard').textContent;
   const price = document.getElementById('rPrice').textContent;
 
-  const summaryText = `[와이모바일 대표번호 상담 요청 · 추가지원금/제휴카드 금액 상담 시 변경 가능]\n- 모델: ${title}\n- 출고가: ${retail}\n- 통신사/유형: ${carrierType}\n- 요금제: ${plan}\n- 지원방식: ${supportType}\n- 제휴카드 할인: ${cardInfo}\n- 예상 체감 할부원금: ${price}\n- 대표번호: ${PHONE_NUMBER}`;
+  const summaryText = `• 모델: ${title.replace(' 가격검색 결과', '')}\n• 출고가: ${retail}\n• 통신사/유형: ${carrierType}\n• 요금제: ${plan}\n• 지원방식: ${supportType}\n• 제휴카드 할인: ${cardInfo}\n• 예상 체감 할부원금: ${price}`;
 
-  if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(summaryText).catch(() => {});
-  }
   openPhone(true, summaryText);
 }
 </script>
