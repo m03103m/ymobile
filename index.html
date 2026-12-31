@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+html_content = '''<!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
@@ -112,14 +112,14 @@ select:focus,.search-input:focus{border-color:var(--blue)}
 
 <section class="hero" id="search">
 <div class="hero-inner">
-  <span class="eyebrow">와이모바일 SKT 판매점 AI 서비스</span>
+  <span class="eyebrow">와이모바일 SKT 공식 판매점 AI 서비스</span>
   <h1>스마트한 통신 생활의 시작<br><strong>원하는 조건의 할부원금을 실시간으로 조회하세요.</strong></h1>
-  <p>통신사와 가입유형, 휴대폰 모델 및 요금제만 선택하면 출고가·지원금·상담 시 변경 가능 조건을 확인할 수 있습니다.</p>
+  <p>SKT 가입유형과 휴대폰 모델 및 요금제만 선택하면 출고가·지원금·상담 시 변경 가능 조건을 확인할 수 있습니다.</p>
 
   <div class="search-card">
     <div class="step"><i>1</i> 내 조건 선택</div>
     <div class="filters">
-      <div class="field"><label>가입 희망 통신사</label><select id="carrier"><option value="SKT">SKT</option><option value="KT">KT</option><option value="LG U+">LG U+</option></select></div>
+      <div class="field"><label>가입 통신사</label><select id="carrier"><option value="SKT" selected>SKT (SK텔레콤 전용)</option></select></div>
       <div class="field"><label>가입유형</label><select id="type"><option value="번호이동">번호이동</option><option value="기기변경">기기변경</option></select></div>
       <div class="field">
         <label>휴대폰 모델</label>
@@ -156,8 +156,8 @@ select:focus,.search-input:focus{border-color:var(--blue)}
       </div>
     </div>
     <div class="search-row">
-      <input id="keyword" class="search-input" placeholder="모델명을 직접 검색해보세요 (예: S26, 아이폰17)">
-      <button class="search-btn" onclick="searchPrice()">AI 가격 검색</button>
+      <input id="keyword" class="search-input" placeholder="모델명을 직접 검색해보세요 (예: S26, 아이폰17)" onkeydown="if(event.key==='Enter') searchPrice(true)">
+      <button class="search-btn" onclick="searchPrice(true)">AI 가격 검색</button>
     </div>
     <div class="quick">
       <button onclick="quickSet('갤럭시 S26 울트라')">갤럭시 S26 울트라</button>
@@ -224,7 +224,7 @@ select:focus,.search-input:focus{border-color:var(--blue)}
   </div>
 </section>
 
-<div class="notice" id="notice"><div class="notice-inner"><b>TIP</b><span>가격은 가입조건 및 정책에 따라 상담 시 변경 가능합니다.<br>공통지원금과 추가지원금의 합계는 출고가를 초과하지 않도록 반영됩니다.<br>선택약정 할인은 매달 청구되는 요금에서 빠지는 금액이며 단말기 할부원금과는 별도입니다.<br>정확한 조건은 대표번호(1544-1096) 상담을 통해 확인해주세요.</span></div></div>
+<div class="notice" id="notice"><div class="notice-inner"><b>TIP</b><span>와이모바일은 SKT 전용 판매점으로, SK텔레콤 개통 조건 및 정책에 따라 상담 시 가격이 변경될 수 있습니다.<br>공통지원금과 추가지원금의 합계는 출고가를 초과하지 않도록 반영됩니다.<br>선택약정 할인은 매달 청구되는 요금에서 빠지는 금액이며 단말기 할부원금과는 별도입니다.<br>정확한 조건은 대표번호(1544-1096) 상담을 통해 확인해주세요.</span></div></div>
 
 <section class="section" id="phones">
   <div class="section-title"><h2>인기 휴대폰</h2><span>가격검색으로 조건별 가격을 확인하세요</span></div>
@@ -440,15 +440,27 @@ function quickSet(name){
    changeModel();
  }
  if(keywordInput) keywordInput.value = name;
- searchPrice();
+ searchPrice(false);
  const searchSection = document.getElementById('search');
  if(searchSection) searchSection.scrollIntoView({behavior:'smooth',block:'center'});
 }
 
-function searchPrice(){
- const carrier = document.getElementById('carrier').value;
+function searchPrice(fromKeyword = false){
+ const modelSelect = document.getElementById('model');
+ const keywordInput = document.getElementById('keyword');
+
+ if(fromKeyword && keywordInput && keywordInput.value.trim() !== ""){
+   const kw = keywordInput.value.trim().toLowerCase().replace(/\s+/g, '');
+   const matchedModel = Object.keys(priceData).find(m => m.toLowerCase().replace(/\s+/g, '').includes(kw));
+   if(matchedModel && modelSelect){
+     modelSelect.value = matchedModel;
+     changeModel();
+   }
+ }
+
+ const carrier = "SKT";
  const type = document.getElementById('type').value;
- const model = document.getElementById('model').value;
+ const model = modelSelect.value;
  const capacity = document.getElementById('capacity').value;
  const plan = document.getElementById('plan').value;
  const supportType = document.getElementById('supportType').value;
@@ -526,4 +538,9 @@ function applyWithCondition(){
 }
 </script>
 </body>
-</html>
+</html>'''
+
+with open("index.html", "w", encoding="utf-8") as f:
+    f.write(html_content)
+
+print("Saved index.html successfully. KT present:", "KT" in html_content, "LG U+ present:", "LG U+" in html_content)
