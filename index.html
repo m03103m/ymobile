@@ -162,7 +162,7 @@ select:focus,.search-input:focus{border-color:var(--blue)}
       <div class="field"><label>가입유형</label><select id="type"><option value="번호이동">번호이동</option><option value="기기변경">기기변경</option></select></div>
       <div class="field">
         <label>휴대폰 모델</label>
-        <select id="model" onchange="changeModel()">
+        <select id="model" onchange="changeModel(true)">
           <option value="갤럭시 S26" selected>갤럭시 S26</option>
           <option value="갤럭시 S26+">갤럭시 S26+</option>
           <option value="갤럭시 S26 울트라">갤럭시 S26 울트라</option>
@@ -473,14 +473,18 @@ function updateRetailPriceLabel(){
  if(el) el.textContent = `출고가: ${base.toLocaleString()}원`;
 }
 
-function changeModel(){
+function changeModel(syncKeyword = true){
  const modelSelect = document.getElementById('model');
  const capSelect = document.getElementById('capacity');
+ const keywordInput = document.getElementById('keyword');
  if(!modelSelect || !capSelect) return;
  const model = modelSelect.value;
  const caps = (priceData[model] && priceData[model].capacities) ? Object.keys(priceData[model].capacities).filter(c => c !== "512GB" && c !== "1TB") : ["256GB"];
  capSelect.innerHTML = caps.map(c => `<option value="${c}">${c}</option>`).join('');
  updateRetailPriceLabel();
+ if(syncKeyword && keywordInput){
+   keywordInput.value = model;
+ }
 }
 
 function quickSet(name){
@@ -488,7 +492,7 @@ function quickSet(name){
  const keywordInput = document.getElementById('keyword');
  if(modelSelect) {
    modelSelect.value = name;
-   changeModel();
+   changeModel(true);
  }
  if(keywordInput) keywordInput.value = name;
  searchPrice(false);
@@ -505,7 +509,7 @@ function searchPrice(fromKeyword = false){
    const matchedModel = Object.keys(priceData).find(m => m.toLowerCase().replace(/\s+/g, '').includes(kw));
    if(matchedModel && modelSelect){
      modelSelect.value = matchedModel;
-     changeModel();
+     changeModel(true);
    }
  }
 
@@ -613,6 +617,10 @@ function applyWithCondition(){
 
   openPhone(true, summaryText);
 }
+
+document.addEventListener('DOMContentLoaded', () => {
+  changeModel(true);
+});
 </script>
 </body>
 </html>
