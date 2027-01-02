@@ -3,160 +3,414 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>와이모바일 | AI 가격검색 & SKT 제휴카드</title>
+<title>와이모바일 | 2027 AI 실시간 견적 & SKT 제휴카드</title>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
 <style>
 *{box-sizing:border-box}
 :root{
-  --blue:#1769ff;--blue2:#0b4fd8;--navy:#10234d;--bg:#f6f8fc;
-  --line:#e5e9f1;--text:#172033;--muted:#6b7485;--call:#1769ff;
+  --blue:#2563eb;
+  --blue-dark:#1d4ed8;
+  --blue-glow:rgba(37,99,235,.16);
+  --cyan:#0ea5e9;
+  --navy:#0b132b;
+  --navy-mid:#162244;
+  --bg:#f4f7fb;
+  --surface:#ffffff;
+  --line:#e2e8f0;
+  --text:#0f172a;
+  --muted:#64748b;
 }
-body{margin:0;font-family:Pretendard,"Noto Sans KR",Arial,sans-serif;color:var(--text);background:var(--bg);overflow-x:hidden}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Noto Sans KR",sans-serif;
+  color:var(--text);
+  background:var(--bg);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
 button,input,select{font:inherit}
-.header{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(24px,calc((100% - 1180px)/2));position:sticky;top:0;z-index:100}
-.logo{font-weight:900;font-size:24px;letter-spacing:-1.5px;color:var(--blue);white-space:nowrap}
-.logo span{color:#1b2c55}
-.nav{display:flex;gap:28px;font-weight:700;font-size:14px}
-.nav a{color:#333;text-decoration:none}
-.header-btn{border:1px solid #dfe4ee;background:#fff;border-radius:10px;padding:9px 13px;font-weight:700;cursor:pointer;white-space:nowrap}
-.header-btn:hover{border-color:var(--blue);color:var(--blue)}
-.hero{background:linear-gradient(135deg,#eef5ff,#fff 58%,#f2f7ff);padding:58px 20px 42px}
+
+/* 2027 Glass Header */
+.header{
+  height:72px;
+  background:rgba(255,255,255,.86);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(226,232,240,.8);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 max(24px,calc((100% - 1180px)/2));
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+.logo{
+  font-weight:900;
+  font-size:24px;
+  letter-spacing:-1.2px;
+  color:var(--blue);
+  display:flex;
+  align-items:center;
+  gap:2px;
+  white-space:nowrap;
+}
+.logo span{color:var(--navy)}
+.logo-dot{
+  width:7px;height:7px;border-radius:50%;
+  background:linear-gradient(135deg,var(--blue),var(--cyan));
+  margin-left:3px;margin-bottom:10px;
+}
+.nav{display:flex;gap:32px;font-weight:700;font-size:14px}
+.nav a{color:#334155;text-decoration:none;transition:.2s}
+.nav a:hover{color:var(--blue)}
+.header-btn{
+  border:1px solid #dbe4f3;
+  background:#f8faff;
+  color:var(--navy);
+  border-radius:999px;
+  padding:9px 16px;
+  font-weight:800;
+  font-size:13px;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:.2s;
+  display:flex;align-items:center;gap:6px;
+}
+.header-btn:hover{
+  background:var(--blue);
+  border-color:var(--blue);
+  color:#fff;
+  box-shadow:0 6px 18px rgba(37,99,235,.25);
+}
+
+/* 2027 Dark Mesh Hero */
+.hero{
+  background:
+    radial-gradient(circle at 85% 15%, rgba(56,189,248,.22) 0%, transparent 42%),
+    radial-gradient(circle at 12% 25%, rgba(37,99,235,.32) 0%, transparent 48%),
+    linear-gradient(180deg, #091126 0%, #101e42 62%, var(--bg) 62.1%);
+  padding:54px 20px 26px;
+}
 .hero-inner{max-width:1180px;margin:auto}
-.eyebrow{display:inline-block;background:#e5efff;color:var(--blue);font-weight:800;border-radius:20px;padding:7px 13px;font-size:13px}
-h1{font-size:42px;line-height:1.25;margin:17px 0 10px;letter-spacing:-2px;word-break:keep-all}
-.hero p{color:var(--muted);margin:0 0 28px;font-size:16px;line-height:1.5;word-break:keep-all}
-.search-card{background:#fff;border:1px solid #e0e6f0;border-radius:22px;padding:24px;box-shadow:0 15px 45px rgba(30,65,120,.09)}
-.step{display:flex;align-items:center;gap:9px;margin-bottom:18px;font-weight:800}
-.step i{font-style:normal;background:var(--navy);color:#fff;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;flex-shrink:0}
-.filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hero-top{text-align:center;max-width:760px;margin:0 auto 36px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:7px;
+  background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.18);
+  backdrop-filter:blur(10px);
+  color:#93c5fd;
+  font-weight:700;
+  border-radius:999px;
+  padding:7px 15px;
+  font-size:12px;
+  letter-spacing:-.2px;
+}
+.eyebrow::before{
+  content:"";width:7px;height:7px;border-radius:50%;
+  background:#38bdf8;box-shadow:0 0 10px #38bdf8;
+}
+h1{
+  font-size:44px;
+  line-height:1.22;
+  margin:18px 0 14px;
+  letter-spacing:-1.8px;
+  color:#fff;
+  font-weight:800;
+  word-break:keep-all;
+}
+h1 strong{
+  background:linear-gradient(90deg,#ffffff 0%,#93c5fd 100%);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  font-weight:900;
+}
+.hero-top p{
+  color:#cbd5e1;
+  margin:0;
+  font-size:15px;
+  line-height:1.6;
+  word-break:keep-all;
+}
+
+/* Floating Search Card */
+.search-card{
+  background:var(--surface);
+  border:1px solid rgba(226,232,240,.95);
+  border-radius:26px;
+  padding:30px;
+  box-shadow:0 24px 60px rgba(9,17,38,.12), 0 4px 16px rgba(15,23,42,.04);
+}
+.step{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid #f1f5f9;
+}
+.step-left{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;color:var(--navy)}
+.step-left i{
+  font-style:normal;
+  background:linear-gradient(135deg,var(--blue),var(--cyan));
+  color:#fff;width:28px;height:28px;border-radius:9px;
+  display:grid;place-items:center;font-size:13px;font-weight:900;flex-shrink:0;
+  box-shadow:0 4px 12px rgba(37,99,235,.3);
+}
+.step-hint{font-size:12px;color:var(--muted);font-weight:600}
+
+.filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .field{min-width:0}
 .field-full{grid-column:1 / -1}
-.field label{display:block;font-size:12px;color:var(--muted);font-weight:700;margin:0 0 7px;word-break:keep-all}
-.retail-note{margin-top:6px;font-size:12px;font-weight:700;color:var(--navy)}
-select,.search-input{width:100%;max-width:100%;min-width:0;height:48px;border:1px solid #dce2ec;border-radius:11px;background:#fff;padding:0 12px;outline:none;text-overflow:ellipsis}
-select:focus,.search-input:focus{border-color:var(--blue)}
-.search-row{display:flex;gap:12px;margin-top:14px}
-.search-input{flex:1}
-.search-btn{width:180px;border:0;border-radius:11px;background:var(--blue);color:#fff;font-weight:800;cursor:pointer;flex-shrink:0}
-.search-btn:hover{background:var(--blue2)}
-.quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
-.quick button{border:1px solid #dfe5ef;background:#f8faff;border-radius:20px;padding:7px 12px;font-size:12px;cursor:pointer}
-.section{max-width:1180px;margin:0 auto;padding:42px 20px}
-.section-title{display:flex;align-items:end;justify-content:space-between;margin-bottom:18px;gap:8px;flex-wrap:wrap}
-.section-title h2{margin:0;font-size:24px;letter-spacing:-1px}
-.section-title span{color:var(--muted);font-size:13px}
-.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
-.product{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;cursor:pointer;transition:.18s}
-.product:hover{transform:translateY(-3px);box-shadow:0 10px 25px rgba(0,0,0,.07)}
-.phone{height:145px;background:#f6f8fc;border-radius:13px;display:grid;place-items:center;margin-bottom:15px;position:relative;overflow:hidden}
-.phone-img{width:100%;height:100%;object-fit:contain;padding:5px;}
-.brand{font-size:11px;color:var(--blue);font-weight:800}
-.product h3{font-size:17px;margin:5px 0 10px;word-break:keep-all}
-.price{font-weight:900;font-size:18px}
-.price small{font-size:11px;color:var(--muted);font-weight:500}
+.field label{
+  display:block;font-size:12px;color:#475569;font-weight:700;margin:0 0 7px;word-break:keep-all;
+}
+.retail-note{
+  margin-top:7px;font-size:12px;font-weight:800;color:var(--blue);
+  display:inline-flex;align-items:center;gap:4px;
+  background:#eff6ff;padding:4px 10px;border-radius:7px;
+}
+select,.search-input{
+  width:100%;max-width:100%;min-width:0;height:50px;
+  border:1.5px solid #e2e8f0;border-radius:13px;
+  background:#f8fafc;color:var(--text);font-weight:600;
+  padding:0 14px;outline:none;text-overflow:ellipsis;
+  transition:.18s;
+}
+select:hover,.search-input:hover{border-color:#cbd5e1;background:#fff}
+select:focus,.search-input:focus{
+  border-color:var(--blue);background:#fff;
+  box-shadow:0 0 0 4px var(--blue-glow);
+}
 
-/* 제휴카드 전용 스타일 */
-.card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:15px}
-.card-item{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 4px 15px rgba(0,0,0,.03)}
-.card-tag{display:inline-block;padding:4px 8px;border-radius:6px;font-size:11px;font-weight:800;color:#fff;margin-bottom:10px}
-.tag-skt{background:#ea002c}
-.card-item h4{margin:0 0 8px;font-size:16px}
-.card-item p{margin:0 0 12px;font-size:13px;color:var(--muted);line-height:1.4}
-.card-benefit{background:#f8faff;border-radius:10px;padding:10px 12px;font-size:13px;font-weight:700;color:var(--navy)}
+.search-row{display:flex;gap:12px;margin-top:16px}
+.search-input{flex:1;background:#fff}
+.search-btn{
+  width:190px;border:0;border-radius:13px;
+  background:linear-gradient(135deg,var(--blue),var(--blue-dark));
+  color:#fff;font-weight:800;font-size:15px;cursor:pointer;flex-shrink:0;
+  box-shadow:0 8px 20px rgba(37,99,235,.28);
+  transition:.2s;
+}
+.search-btn:hover{transform:translateY(-1px);box-shadow:0 12px 24px rgba(37,99,235,.36)}
 
-.result{display:none;margin-top:18px;background:#fff;border:2px solid #dbe7ff;border-radius:18px;padding:22px}
-.result.show{display:block}
-.result-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.result-head h3{margin:0;font-size:20px}
-.badge{font-size:11px;background:#edf4ff;color:var(--blue);padding:6px 9px;border-radius:20px;font-weight:800}
-.result-body{display:flex;gap:18px;align-items:flex-start;margin-top:16px}
-.result-image{width:110px;height:150px;object-fit:contain;background:#f7f9fc;border-radius:12px;display:none;flex-shrink:0}
+.quick{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:16px}
+.quick-label{font-size:12px;font-weight:700;color:var(--muted);margin-right:4px}
+.quick button{
+  border:1px solid #e2e8f0;background:#fff;color:#334155;
+  border-radius:999px;padding:7px 14px;font-size:12px;font-weight:700;
+  cursor:pointer;transition:.18s;
+}
+.quick button:hover{border-color:var(--blue);color:var(--blue);background:#eff6ff}
+
+/* 2027 Bento Result Box */
+.result{
+  display:none;margin-top:24px;
+  background:linear-gradient(180deg,#f8fbff 0%,#ffffff 100%);
+  border:1.5px solid #bfdbfe;border-radius:22px;padding:24px;
+  box-shadow:0 12px 32px rgba(37,99,235,.08);
+}
+.result.show{display:block;animation:fadeUp .28s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.result-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid #e2e8f0}
+.result-head h3{margin:0;font-size:20px;font-weight:900;color:var(--navy);letter-spacing:-.5px}
+.badge{font-size:11px;background:#dbeafe;color:var(--blue-dark);padding:6px 11px;border-radius:999px;font-weight:800}
+.result-body{display:flex;gap:20px;align-items:center;margin-top:18px}
+.result-image{
+  width:120px;height:160px;object-fit:contain;
+  background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:8px;
+  display:none;flex-shrink:0;
+}
 .result-info{flex:1;min-width:0;width:100%}
 .result-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0}
 .result-grid.result-grid2{margin-top:10px}
-.result-item{background:#f7f9fc;border-radius:10px;padding:12px;min-width:0}
-.result-item span{display:block;font-size:11px;color:var(--muted);margin-bottom:5px}
-.result-item b{font-size:14px;word-break:keep-all}
-.total{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:17px;margin-top:16px}
-.total b{font-size:26px;color:var(--blue)}
-.total-sub{font-size:12px;color:var(--muted);margin-top:4px;word-break:keep-all}
-.chat-btn{background:#111;color:#fff;border:0;border-radius:10px;padding:12px 18px;font-weight:800;cursor:pointer}
-.chat-btn:hover{background:#2a3548}
-.phone-fab{position:fixed;right:24px;top:50%;transform:translateY(-50%);width:104px;height:104px;border-radius:20px;background:var(--call);color:#fff;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 8px 28px rgba(23,105,255,.32);z-index:200;font-weight:800;text-align:center;padding:8px;cursor:pointer}
-.phone-fab .icon{font-size:24px;line-height:1;margin-bottom:4px}
-.phone-fab strong{font-size:12px;line-height:1.2}.phone-fab small{font-size:11px;margin-top:3px;opacity:.95}
-.notice{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.notice-inner{max-width:1180px;margin:auto;padding:13px 20px;display:flex;gap:12px;font-size:12px;line-height:1.5;word-break:keep-all}
-.notice b{color:var(--blue);flex-shrink:0}
-.footer{background:#101a2d;color:#aeb7c8;padding:40px 20px;font-size:13px;line-height:1.7;word-break:keep-all}
+.result-item{
+  background:#fff;border:1px solid #e2e8f0;border-radius:13px;padding:13px;min-width:0;
+}
+.result-item span{display:block;font-size:11px;color:var(--muted);font-weight:600;margin-bottom:5px}
+.result-item b{font-size:14px;color:var(--text);font-weight:800;word-break:keep-all}
+
+.total{
+  display:flex;justify-content:space-between;align-items:center;
+  background:linear-gradient(135deg,#eff6ff 0%,#e0f2fe 100%);
+  border:1px solid #bfdbfe;border-radius:16px;
+  padding:18px 20px;margin-top:18px;gap:16px;
+}
+.total-title{font-size:14px;font-weight:800;color:var(--navy);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.total b{font-size:30px;color:var(--blue);font-weight:900;letter-spacing:-1px}
+.total-sub{font-size:12px;color:#475569;margin-top:5px;word-break:keep-all}
+.chat-btn{
+  background:var(--navy);color:#fff;border:0;border-radius:12px;
+  padding:14px 22px;font-weight:800;font-size:14px;cursor:pointer;
+  white-space:nowrap;transition:.2s;box-shadow:0 6px 16px rgba(11,19,43,.2);
+}
+.chat-btn:hover{background:var(--blue);transform:translateY(-1px)}
+
+/* Sections */
+.section{max-width:1180px;margin:0 auto;padding:46px 20px}
+.section-title{display:flex;align-items:end;justify-content:space-between;margin-bottom:22px;gap:8px;flex-wrap:wrap}
+.section-title h2{margin:0;font-size:26px;font-weight:900;letter-spacing:-1px;color:var(--navy)}
+.section-title span{color:var(--muted);font-size:13px;font-weight:600}
+
+/* Cards Grid */
+.card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card-item{
+  background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;
+  box-shadow:0 6px 20px rgba(15,23,42,.03);
+  position:relative;overflow:hidden;transition:.2s;
+}
+.card-item:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(15,23,42,.07)}
+.card-item::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,#e11d48,#2563eb);
+}
+.card-item:nth-child(2)::before{background:linear-gradient(90deg,#0f172a,#3b82f6)}
+.card-item:nth-child(3)::before{background:linear-gradient(90deg,#2563eb,#06b6d4)}
+.card-tag{display:inline-block;padding:5px 10px;border-radius:8px;font-size:11px;font-weight:800;color:#fff;margin-bottom:12px}
+.tag-samsung{background:#1d4ed8}
+.tag-hyundai{background:#0f172a}
+.tag-multi{background:#0284c7}
+.card-item h4{margin:0 0 8px;font-size:18px;font-weight:800;color:var(--navy)}
+.card-item p{margin:0 0 14px;font-size:13px;color:var(--muted);line-height:1.5}
+.card-benefit{
+  background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;
+  padding:12px 14px;font-size:13px;font-weight:800;color:var(--navy);line-height:1.6;
+}
+
+/* Products Grid */
+.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.product{
+  background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px;
+  cursor:pointer;transition:.22s;box-shadow:0 4px 16px rgba(15,23,42,.03);
+}
+.product:hover{
+  transform:translateY(-5px);
+  border-color:#93c5fd;
+  box-shadow:0 16px 32px rgba(37,99,235,.1);
+}
+.phone{
+  height:165px;
+  background:radial-gradient(circle at 50% 45%, #ffffff 0%, #f1f5f9 100%);
+  border-radius:16px;display:grid;place-items:center;margin-bottom:16px;position:relative;overflow:hidden;
+}
+.phone-img{width:100%;height:100%;object-fit:contain;padding:8px;transition:.25s}
+.product:hover .phone-img{transform:scale(1.04)}
+.brand{font-size:11px;color:var(--blue);font-weight:800;letter-spacing:.4px}
+.product h3{font-size:18px;font-weight:800;margin:5px 0 10px;color:var(--navy);word-break:keep-all}
+.price{font-weight:900;font-size:17px;color:#1e293b;display:flex;align-items:center;justify-content:space-between}
+.price small{
+  font-size:12px;color:var(--blue);font-weight:800;
+  background:#eff6ff;padding:4px 9px;border-radius:999px;
+}
+
+/* Notice */
+.notice{max-width:1180px;margin:10px auto 0;padding:0 20px}
+.notice-inner{
+  background:#fff;border:1px solid var(--line);border-radius:18px;
+  padding:18px 22px;display:flex;gap:14px;font-size:13px;line-height:1.65;color:#475569;word-break:keep-all;
+}
+.notice b{
+  background:#eff6ff;color:var(--blue);font-weight:900;font-size:12px;
+  padding:3px 10px;border-radius:999px;height:fit-content;flex-shrink:0;margin-top:2px;
+}
+
+/* Floating Call Button */
+.phone-fab{
+  position:fixed;right:24px;top:50%;transform:translateY(-50%);
+  width:98px;height:98px;border-radius:24px;
+  background:linear-gradient(135deg,var(--blue),#0284c7);
+  color:#fff;text-decoration:none;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  box-shadow:0 12px 30px rgba(37,99,235,.35);
+  z-index:200;font-weight:800;text-align:center;padding:8px;cursor:pointer;transition:.2s;
+}
+.phone-fab:hover{transform:translateY(-53%) scale(1.03)}
+.phone-fab .icon{font-size:24px;line-height:1;margin-bottom:5px}
+.phone-fab strong{font-size:12px;line-height:1.2}
+.phone-fab small{font-size:11px;margin-top:3px;opacity:.95}
+
+/* Footer */
+.footer{background:#091126;color:#94a3b8;padding:48px 20px;margin-top:40px;font-size:13px;line-height:1.75;word-break:keep-all}
 .footer-inner{max-width:1180px;margin:auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:30px;}
 
 /* PC 대표번호 안내 모달 */
-.modal-backdrop{display:none;position:fixed;inset:0;background:rgba(16,26,45,.55);z-index:500;align-items:center;justify-content:center;padding:20px}
+.modal-backdrop{display:none;position:fixed;inset:0;background:rgba(9,17,38,.6);backdrop-filter:blur(6px);z-index:500;align-items:center;justify-content:center;padding:20px}
 .modal-backdrop.show{display:flex}
-.modal-box{background:#fff;border-radius:20px;max-width:380px;width:100%;padding:28px 24px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.22)}
-.modal-badge{display:inline-block;background:#edf4ff;color:var(--blue);font-size:12px;font-weight:800;padding:5px 11px;border-radius:20px;margin-bottom:10px}
-.modal-box h3{margin:0 0 6px;font-size:20px;color:var(--navy)}
-.modal-phone{font-size:34px;font-weight:900;color:var(--blue);letter-spacing:-1px;margin:10px 0}
+.modal-box{background:#fff;border-radius:24px;max-width:390px;width:100%;padding:30px 24px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.28)}
+.modal-badge{display:inline-block;background:#eff6ff;color:var(--blue);font-size:12px;font-weight:800;padding:6px 12px;border-radius:999px;margin-bottom:12px}
+.modal-box h3{margin:0 0 6px;font-size:20px;font-weight:900;color:var(--navy)}
+.modal-phone{font-size:36px;font-weight:900;color:var(--blue);letter-spacing:-1px;margin:10px 0}
 .modal-desc{font-size:14px;color:var(--muted);line-height:1.55;margin:0 0 20px}
-.modal-summary{background:#f6f8fc;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:12px;color:#333;text-align:left;white-space:pre-line;margin-bottom:18px;display:none}
-.btn-confirm{width:100%;height:46px;border-radius:11px;font-weight:800;font-size:15px;cursor:pointer;border:0;background:var(--blue);color:#fff}
-.btn-confirm:hover{background:var(--blue2)}
+.modal-summary{background:#f8fafc;border:1px solid var(--line);border-radius:14px;padding:13px;font-size:12px;color:#334155;text-align:left;white-space:pre-line;margin-bottom:18px;display:none;line-height:1.6}
+.btn-confirm{width:100%;height:48px;border-radius:12px;font-weight:800;font-size:15px;cursor:pointer;border:0;background:var(--blue);color:#fff}
+.btn-confirm:hover{background:var(--blue-dark)}
 
 @media(max-width:850px){
  .nav{display:none}
  .filters{grid-template-columns:repeat(2,minmax(0,1fr))}
  .products,.card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- h1{font-size:30px;letter-spacing:-1.4px}
+ h1{font-size:32px;letter-spacing:-1.4px}
  .result-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .result-body{flex-direction:column}
- .result-image{width:96px;height:130px;margin:0 auto}
- .phone-fab{right:14px;top:auto;bottom:18px;width:68px;height:68px;border-radius:50%;padding:4px}
+ .result-image{width:104px;height:140px;margin:0 auto}
+ .phone-fab{right:16px;top:auto;bottom:18px;transform:none;width:66px;height:66px;border-radius:50%;padding:4px}
+ .phone-fab:hover{transform:none}
  .phone-fab small{display:none}.phone-fab strong{font-size:10px}.phone-fab .icon{font-size:18px;margin-bottom:2px}
 }
 @media(max-width:520px){
- .header{height:60px;padding:0 16px}
+ .header{height:62px;padding:0 16px}
  .logo{font-size:21px}
- .header-btn{padding:8px 10px;font-size:12px}
- .hero{padding:28px 14px 30px}
- h1{font-size:25px;letter-spacing:-1.2px;margin:12px 0 8px}
- .hero p{font-size:13px;margin-bottom:20px}
- .search-card{padding:16px;border-radius:18px}
+ .header-btn{padding:8px 11px;font-size:12px}
+ .hero{padding:32px 14px 24px}
+ .hero-top{margin-bottom:24px}
+ h1{font-size:26px;letter-spacing:-1.2px;margin:14px 0 10px}
+ .hero-top p{font-size:13px}
+ .search-card{padding:18px;border-radius:20px}
+ .step{flex-direction:column;align-items:flex-start;gap:4px}
  .filters,.card-grid{grid-template-columns:minmax(0,1fr);gap:11px}
- select,.search-input{height:45px;font-size:14px}
+ select,.search-input{height:46px;font-size:14px}
  .search-row{flex-direction:column;gap:9px}
- .search-btn{width:100%;height:46px}
- .quick button{font-size:11px;padding:6px 10px}
- .section{padding:30px 14px}
- .section-title h2{font-size:20px}
+ .search-btn{width:100%;height:48px}
+ .quick button{font-size:11px;padding:6px 11px}
+ .section{padding:32px 14px}
+ .section-title h2{font-size:21px}
  .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- .product{padding:12px}
- .phone{height:110px}
+ .product{padding:13px;border-radius:16px}
+ .phone{height:115px}
  .product h3{font-size:15px}
- .price{font-size:15px}
+ .price{font-size:14px;flex-direction:column;align-items:flex-start;gap:6px}
  .result{padding:16px}
  .result-head{align-items:flex-start;gap:8px}
- .total{align-items:stretch;gap:12px;flex-direction:column}
+ .total{align-items:stretch;gap:12px;flex-direction:column;padding:15px}
+ .total b{font-size:26px}
  .chat-btn{width:100%;text-align:center}
+ .notice{padding:0 14px}
+ .notice-inner{flex-direction:column;gap:8px;padding:15px}
 }
 </style>
 </head>
 <body>
 <header class="header">
-  <div class="logo">와이<span>모바일</span></div>
+  <div class="logo">와이<span>모바일</span><span class="logo-dot"></span></div>
   <nav class="nav">
-    <a href="#search">가격 검색</a><a href="#phones">인기 휴대폰</a><a href="#card-info">SKT 제휴카드 혜택</a><a href="#notice">공지사항</a>
+    <a href="#search">AI 실시간 견적</a>
+    <a href="#card-info">SKT 제휴카드</a>
+    <a href="#phones">인기 모델</a>
+    <a href="#notice">안내사항</a>
   </nav>
-  <button class="header-btn" onclick="openPhone(false)">대표번호 1544-1096</button>
+  <button class="header-btn" onclick="openPhone(false)">📞 대표번호 1544-1096</button>
 </header>
 
 <section class="hero" id="search">
 <div class="hero-inner">
-  <span class="eyebrow">와이모바일 SKT 공식 판매점 AI 서비스</span>
-  <h1>스마트한 통신 생활의 시작<br><strong>원하는 조건의 할부원금을 실시간으로 조회하세요.</strong></h1>
-  <p>SKT 가입유형, 휴대폰 모델, 지원금 방식 및 요금제를 선택하면 출고가와 지원금을 확인할 수 있습니다. (추가지원금 및 제휴카드 할인 금액은 상담 시 변경 가능)</p>
+  <div class="hero-top">
+    <span class="eyebrow">와이모바일 SKT 공식 판매점 · 2027 실시간 견적 시스템</span>
+    <h1>스마트한 통신 생활의 시작<br><strong>원하는 조건의 할부원금을 실시간 조회하세요</strong></h1>
+    <p>SKT 가입유형, 휴대폰 모델, 지원금 방식 및 요금제를 선택하면 출고가와 지원금을 즉시 확인할 수 있습니다.<br>(추가지원금 및 제휴카드 할인 금액은 상담 시 변경 가능)</p>
+  </div>
 
   <div class="search-card">
-    <div class="step"><i>1</i> 내 조건 선택</div>
+    <div class="step">
+      <div class="step-left"><i>1</i> 내 조건 선택</div>
+      <span class="step-hint">원하시는 개통 조건을 선택해 주세요</span>
+    </div>
     <div class="filters">
       <div class="field"><label>가입 통신사</label><select id="carrier"><option value="SKT" selected>SKT (SK텔레콤 전용)</option></select></div>
       <div class="field"><label>가입유형</label><select id="type"><option value="번호이동">번호이동</option><option value="기기변경">기기변경</option></select></div>
@@ -199,6 +453,7 @@ select:focus,.search-input:focus{border-color:var(--blue)}
       <button class="search-btn" onclick="searchPrice(true)">AI 가격 검색</button>
     </div>
     <div class="quick">
+      <span class="quick-label">추천 모델</span>
       <button onclick="quickSet('갤럭시 S26 울트라')">갤럭시 S26 울트라</button>
       <button onclick="quickSet('갤럭시 Z 폴드8')">갤럭시 Z 폴드8</button>
       <button onclick="quickSet('아이폰18 프로')">아이폰18 프로</button>
@@ -206,7 +461,10 @@ select:focus,.search-input:focus{border-color:var(--blue)}
     </div>
 
     <div class="result" id="result">
-      <div class="result-head"><h3 id="resultTitle">AI 가격 검색 결과</h3><span class="badge">추가지원금·제휴카드 금액 상담 시 변경 가능</span></div>
+      <div class="result-head">
+        <h3 id="resultTitle">AI 가격 검색 결과</h3>
+        <span class="badge">추가지원금·제휴카드 금액 상담 시 변경 가능</span>
+      </div>
       <div class="result-body">
         <img id="rImage" class="result-image" alt="선택한 단말기 이미지" onerror="this.style.display='none'">
         <div class="result-info">
@@ -226,7 +484,7 @@ select:focus,.search-input:focus{border-color:var(--blue)}
       </div>
       <div class="total">
         <div>
-          최종 체감 할부원금 <b id="rPrice">0원</b>
+          <div class="total-title">최종 체감 할부원금 <b id="rPrice">0원</b></div>
           <div class="total-sub">총 할인액은 출고가를 초과하지 않으며, 추가지원금 및 제휴카드 할인 금액은 상담 시 변경 가능</div>
         </div>
         <button class="chat-btn" onclick="applyWithCondition()">대표번호로 신청하기 (1544-1096)</button>
@@ -243,19 +501,19 @@ select:focus,.search-input:focus{border-color:var(--blue)}
   </div>
   <div class="card-grid">
     <div class="card-item">
-      <span class="card-tag tag-skt">삼성 T프리미엄</span>
+      <span class="card-tag tag-samsung">삼성 T프리미엄</span>
       <h4>삼성 T프리미엄 카드</h4>
       <p>전월 실적에 따른 강력한 라이트할부 및 청구할인 혜택</p>
       <div class="card-benefit">80만원↑: 월 35,000원 할인<br>160만원↑: 월 50,000원 할인</div>
     </div>
     <div class="card-item">
-      <span class="card-tag tag-skt">현대 M3 T라이트2</span>
+      <span class="card-tag tag-hyundai">현대 M3 T라이트2</span>
       <h4>현대 M3 T라이트2</h4>
       <p>현대카드 라이트할부 결제 및 프로모션 추가 혜택</p>
       <div class="card-benefit">50만원↑: 월 33,000원 할인<br>100만원↑: 월 35,000원 할인</div>
     </div>
     <div class="card-item">
-      <span class="card-tag tag-skt">신한 / KB / 롯데 T라이트</span>
+      <span class="card-tag tag-multi">신한 / KB / 롯데 T라이트</span>
       <h4>각사 T라이트 시리즈</h4>
       <p>신규고객 및 6개월 무실적 고객 대상 프로모션 할인 적용</p>
       <div class="card-benefit">30만~40만원↑: 월 20,000원~26,000원<br>70만~80만원↑: 월 26,000원~29,000원</div>
@@ -263,10 +521,23 @@ select:focus,.search-input:focus{border-color:var(--blue)}
   </div>
 </section>
 
-<div class="notice" id="notice"><div class="notice-inner"><b>TIP</b><span>와이모바일은 SKT 전용 판매점으로, SK텔레콤 개통 조건 및 정책에 따라 추가지원금과 제휴카드 할인 등록 금액은 상담 시 변경될 수 있습니다.<br>공통지원금과 추가지원금의 합계는 출고가를 초과하지 않도록 반영됩니다.<br>선택약정 할인은 매달 청구되는 요금에서 빠지는 금액이며 단말기 할부원금과는 별도입니다.<br>정확한 조건은 대표번호(1544-1096) 상담을 통해 확인해주세요.</span></div></div>
+<div class="notice" id="notice">
+  <div class="notice-inner">
+    <b>안내 TIP</b>
+    <span>
+      와이모바일은 SKT 전용 판매점으로, SK텔레콤 개통 조건 및 정책에 따라 추가지원금과 제휴카드 할인 등록 금액은 상담 시 변경될 수 있습니다.<br>
+      공통지원금과 추가지원금의 합계는 출고가를 초과하지 않도록 반영됩니다.<br>
+      선택약정 할인은 매달 청구되는 요금에서 빠지는 금액이며 단말기 할부원금과는 별도입니다.<br>
+      정확한 조건은 대표번호(1544-1096) 상담을 통해 확인해주세요.
+    </span>
+  </div>
+</div>
 
 <section class="section" id="phones">
-  <div class="section-title"><h2>인기 휴대폰</h2><span>가격검색으로 조건별 가격을 확인하세요</span></div>
+  <div class="section-title">
+    <h2>인기 휴대폰</h2>
+    <span>모델을 클릭하면 상단 견적기에 바로 적용됩니다</span>
+  </div>
   <div class="products">
     <div class="product" onclick="quickSet('갤럭시 S26 울트라')">
       <div class="phone">
@@ -274,7 +545,7 @@ select:focus,.search-input:focus{border-color:var(--blue)}
       </div>
       <span class="brand">SAMSUNG</span>
       <h3>갤럭시 S26 울트라</h3>
-      <div class="price">출고가 1,947,000원 <small>›</small></div>
+      <div class="price">출고가 1,947,000원 <small>견적조회 ›</small></div>
     </div>
     <div class="product" onclick="quickSet('갤럭시 Z 폴드8')">
       <div class="phone">
@@ -282,7 +553,7 @@ select:focus,.search-input:focus{border-color:var(--blue)}
       </div>
       <span class="brand">SAMSUNG</span>
       <h3>갤럭시 Z 폴드8</h3>
-      <div class="price">출고가 2,278,100원 <small>›</small></div>
+      <div class="price">출고가 2,278,100원 <small>견적조회 ›</small></div>
     </div>
     <div class="product" onclick="quickSet('아이폰18 프로')">
       <div class="phone">
@@ -290,7 +561,7 @@ select:focus,.search-input:focus{border-color:var(--blue)}
       </div>
       <span class="brand">APPLE</span>
       <h3>아이폰18 프로</h3>
-      <div class="price">출고가 1,991,000원 <small>›</small></div>
+      <div class="price">출고가 1,991,000원 <small>견적조회 ›</small></div>
     </div>
     <div class="product" onclick="quickSet('아이폰18 프로 맥스')">
       <div class="phone">
@@ -298,7 +569,7 @@ select:focus,.search-input:focus{border-color:var(--blue)}
       </div>
       <span class="brand">APPLE</span>
       <h3>아이폰18 프로 맥스</h3>
-      <div class="price">출고가 2,200,000원 <small>›</small></div>
+      <div class="price">출고가 2,200,000원 <small>견적조회 ›</small></div>
     </div>
   </div>
 </section>
@@ -322,26 +593,26 @@ select:focus,.search-input:focus{border-color:var(--blue)}
 <footer class="footer">
   <div class="footer-inner">
     <div>
-      <strong style="color:#fff; font-size:16px;">와이모바일</strong>
-      <p style="margin: 8px 0 10px; color:#aeb7c8;">
+      <strong style="color:#fff; font-size:17px;">와이모바일</strong>
+      <p style="margin: 10px 0 12px; color:#94a3b8;">
         상호명: 와이모바일 | 대표번호: 1544-1096 | 사업자등록번호: 685-37-01373<br>
         통신판매업신고: 제 2026-서울송파-0392 호<br>
         주소: 서울특별시 송파구 올림픽로35길 112, B동 5층 10-1호 (신천동, 장미아파트 비상가)<br>
         업태: 도매 및 소매업 | 종목: 전자상거래 소매업
       </p>
-      <p style="margin: 0; font-size: 11px; color: #6b7485;">
+      <p style="margin: 0; font-size: 12px; color: #64748b;">
         추가지원금 및 제휴카드 할인 등록 금액은 상담 시 변경 가능합니다.
       </p>
     </div>
 
     <div style="display:flex; gap:16px; align-items:center; flex-shrink:0;">
       <div style="text-align:center;">
-        <div style="background:#ffffff; padding:8px 14px; border-radius:10px; border:2px solid #3b82f6; box-shadow:0 6px 16px rgba(0,0,0,0.3); display:inline-block;">
+        <div style="background:#ffffff; padding:8px 14px; border-radius:12px; border:2px solid #3b82f6; box-shadow:0 8px 20px rgba(0,0,0,0.35); display:inline-block;">
           <a href="https://ictmarket.or.kr:8443/precon/pop_CertIcon.do?PRECON_REQ_ID=PRE0000188946&YN=1" target="_blank" rel="noopener noreferrer">
             <img style="cursor:pointer; display:block; height:85px; width:auto;" src="https://ictmarket.or.kr:8443/getCertIcon.do?cert_icon=KP24100205387H002" alt="사전승낙서 공식인증마크">
           </a>
         </div>
-        <div style="font-size:11px; color:#ffffff; font-weight:700; margin-top:5px;">📜 사전승낙서 공식인증</div>
+        <div style="font-size:11px; color:#ffffff; font-weight:700; margin-top:6px;">📜 사전승낙서 공식인증</div>
       </div>
     </div>
   </div>
