@@ -28,6 +28,16 @@ body{
   background:var(--bg);
   overflow-x:hidden;
   -webkit-font-smoothing:antialiased;
+  -webkit-user-select:none;
+  -moz-user-select:none;
+  -ms-user-select:none;
+  user-select:none;
+}
+input,select{
+  -webkit-user-select:auto;
+  -moz-user-select:auto;
+  -ms-user-select:auto;
+  user-select:auto;
 }
 button,input,select{font:inherit}
 
@@ -290,7 +300,7 @@ select:focus,.search-input:focus{
   background:radial-gradient(circle at 50% 45%, #ffffff 0%, #f1f5f9 100%);
   border-radius:16px;display:grid;place-items:center;margin-bottom:16px;position:relative;overflow:hidden;
 }
-.phone-img{width:100%;height:100%;object-fit:contain;padding:8px;transition:.25s}
+.phone-img{width:100%;height:100%;object-fit:contain;padding:8px;transition:.25s;pointer-events:none}
 .product:hover .phone-img{transform:scale(1.04)}
 .brand{font-size:11px;color:var(--blue);font-weight:800;letter-spacing:.4px}
 .product h3{font-size:18px;font-weight:800;margin:5px 0 10px;color:var(--navy);word-break:keep-all}
@@ -386,7 +396,7 @@ select:focus,.search-input:focus{
 }
 </style>
 </head>
-<body>
+<body oncontextmenu="return false" onselectstart="return false" ondragstart="return false">
 <header class="header">
   <div class="logo">와이<span>모바일</span><span class="logo-dot"></span></div>
   <nav class="nav">
@@ -619,6 +629,24 @@ select:focus,.search-input:focus{
 </footer>
 
 <script>
+// 우클릭, 드래그, 복사, 소스보기/개발자도구 단축키 차단
+document.addEventListener('contextmenu', e => e.preventDefault());
+document.addEventListener('copy', e => e.preventDefault());
+document.addEventListener('cut', e => e.preventDefault());
+document.addEventListener('keydown', e => {
+  const key = e.key ? e.key.toUpperCase() : '';
+  if (
+    e.key === 'F12' ||
+    (e.ctrlKey && e.shiftKey && ['I', 'J', 'C', 'K'].includes(key)) ||
+    (e.ctrlKey && ['U', 'S'].includes(key)) ||
+    (e.metaKey && e.altKey && ['I', 'J', 'C', 'U'].includes(key)) ||
+    (e.metaKey && ['U', 'S'].includes(key))
+  ) {
+    e.preventDefault();
+    return false;
+  }
+});
+
 const PHONE_NUMBER = "1544-1096";
 
 const priceData={
